@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ứng dụng ôn thi trắc nghiệm chạy trên GitHub Pages, dễ dàng thêm, bật/tắt hoặc xóa nguồn câu hỏi.">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>Ôn Thi Trắc Nghiệm — GitHub Pages</title>
+  <link rel="shortcut icon" href="./src/favicon.ico">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./src/img/48.png" alt="Logo" class="brand-logo">
+      <div>
+        <div class="brand-title">Ôn Thi Trắc Nghiệm</div>
+        <div class="brand-sub" id="statusText">Đang tải danh sách nguồn...</div>
+      </div>
+    </div>
+    <nav class="nav-actions">
+      <a href="./ecg/index.html" class="nav-link" target="_blank" rel="noopener">ECG</a>
+      <a href="./xq/index.html" class="nav-link" target="_blank" rel="noopener">X-quang</a>
+      <button type="button" class="btn btn-outline btn-sm" id="btnManageSources">Quản lý nguồn</button>
+      <button type="button" class="btn btn-icon" id="btnTheme" title="Đổi giao diện Sáng/Tối" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="card hero-grid" id="homePanel">
+      <div class="panel">
+        <h2 class="section-title">Chọn bộ đề ôn tập</h2>
+
+        <label class="field-label" for="selectSource">Nguồn câu hỏi</label>
+        <select id="selectSource" class="control"></select>
+
+        <label class="field-label" for="selectTopic">Chủ đề / Phân môn</label>
+        <select id="selectTopic" class="control"></select>
+
+        <div class="topic-meta" id="topicMeta">—</div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnReview">Ôn tập tất cả</button>
+          <button type="button" class="btn btn-secondary" id="btnCheck">Kiểm tra chủ đề</button>
+        </div>
+      </div>
+
+      <div class="panel panel-accent">
+        <h2 class="section-title">Tùy chọn đề thi ngẫu nhiên</h2>
+
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="inputNumQ">Số câu hỏi</label>
+            <input type="number" id="inputNumQ" class="control" min="5" max="500" step="5" value="50">
+          </div>
+          <div>
+            <label class="field-label" for="inputTimer">Thời gian (phút)</label>
+            <input type="number" id="inputTimer" class="control" min="1" max="180" step="1" value="30">
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="chkShuffleOptions" checked>
+          <span>Đảo thứ tự đáp án A/B/C/D</span>
+        </label>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-accent btn-full" id="btnMockTest">Thi thử toàn nguồn (ngẫu nhiên)</button>
+          <button type="button" class="btn btn-outline btn-full" id="btnMockAll">Thi thử trộn tất cả nguồn đang bật</button>
+        </div>
+        <p class="hint">
+          Nhấn <strong>Quản lý nguồn</strong> để thêm/xóa file JSON, nhập Excel (.xlsx/.xls), tải mẫu Excel hoặc nạp URL GitHub.
+        </p>
+      </div>
+    </section>
+
+    <section class="card stats-bar" id="statsBar">
+      <div class="stat">
+        <span class="stat-val" id="statSources">0</span>
+        <span class="stat-lbl">Nguồn đang bật</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val" id="statTopics">0</span>
+        <span class="stat-lbl">Chủ đề</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val" id="statQuestions">0</span>
+        <span class="stat-lbl">Tổng câu hỏi</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val stat-danger" id="statWrongBank">0</span>
+        <span class="stat-lbl">Câu từng sai</span>
+      </div>
+    </section>
+
+    <section class="card extra-grid">
+      <div class="sub-panel">
+        <div class="sub-panel-head">
+          <h3>Sổ tay câu đã làm sai</h3>
+          <button type="button" class="btn btn-outline btn-sm" id="btnClearWrongBank">Xóa sổ tay</button>
+        </div>
+        <p class="hint" id="wrongBankInfo">Các câu bạn trả lời sai khi kiểm tra / thi thử sẽ tự động lưu vào đây để ôn lại.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-danger btn-sm" id="btnPracticeWrong" disabled>Ôn lại câu sai</button>
+        </div>
+      </div>
+
+      <div class="sub-panel">
+        <div class="sub-panel-head">
+          <h3>Lịch sử làm bài gần đây</h3>
+          <button type="button" class="btn btn-outline btn-sm" id="btnClearHistory">Xóa lịch sử</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <div class="hint">Chưa có bài kiểm tra hoặc thi thử nào.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quiz Overlay -->
+  <div class="modal-backdrop hidden" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+    <div class="quiz-shell">
+      <div class="quiz-header">
+        <div class="quiz-title-wrap">
+          <h2 id="quizTitle">Bài thi</h2>
+          <div class="quiz-sub" id="quizSub"></div>
+        </div>
+        <div class="quiz-header-right">
+          <div class="timer-badge" id="timerBadge">00:00</div>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCloseQuiz">Đóng</button>
+        </div>
+      </div>
+
+      <div class="quiz-toolbar">
+        <input type="search" id="quizSearch" class="control control-sm" placeholder="Tìm từ khóa (nhấn / để mở nhanh)...">
+        <label class="checkbox-row compact">
+          <input type="checkbox" id="chkWrongOnly">
+          <span>Chỉ câu sai / chưa làm</span>
+        </label>
+        <label class="checkbox-row compact">
+          <input type="checkbox" id="chkFlagOnly">
+          <span>Chỉ câu đánh dấu ★</span>
+        </label>
+        <div class="progress-text" id="quizProgress">0/0 đã chọn</div>
+      </div>
+
+      <div class="quiz-body">
+        <div class="question-list" id="questionList"></div>
+        <aside class="question-nav" id="questionNav" aria-label="Điều hướng câu hỏi"></aside>
+      </div>
+
+      <div class="quiz-footer">
+        <div class="result-inline" id="resultInline"></div>
+        <div class="footer-btns">
+          <button type="button" class="btn btn-secondary hidden" id="btnToCheck">Chuyển sang Kiểm tra</button>
+          <button type="button" class="btn btn-primary hidden" id="btnSubmitQuiz">Nộp bài &amp; Chấm điểm</button>
+          <button type="button" class="btn btn-outline hidden" id="btnRetryQuiz">Làm lại</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Source Manager Modal -->
+  <div class="modal-backdrop hidden" id="sourceModal" role="dialog" aria-modal="true" aria-labelledby="sourceModalTitle">
+    <div class="manager-shell">
+      <div class="quiz-header">
+        <div class="quiz-title-wrap">
+          <h2 id="sourceModalTitle">Quản lý nguồn câu hỏi</h2>
+          <div class="quiz-sub">Lưu nguồn cục bộ bằng IndexedDB (không lo tràn bộ nhớ) • Bật/tắt, xóa hoặc nhập JSON / Excel / URL</div>
+        </div>
+        <div class="quiz-header-right">
+          <button type="button" class="btn btn-outline btn-sm" id="btnSyncRepo" title="Tải lại data/manifest.json mới nhất">Đồng bộ GitHub</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCloseManager">Đóng</button>
+        </div>
+      </div>
+
+      <div class="manager-body">
+        <div class="manager-actions">
+          <div class="action-box">
+            <h3>1. Nhập từ file máy tính</h3>
+            <p class="hint">Hỗ trợ <code>.json</code> (tự kiểm tra lỗi câu hỏi) và <code>.xlsx/.xls</code>.</p>
+            <input type="file" id="fileImport" accept=".json,.xlsx,.xls" class="hidden">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btnPickFile">Chọn file JSON / Excel</button>
+              <a href="./data/_template.json" download class="btn btn-outline btn-sm">Mẫu JSON</a>
+              <button type="button" class="btn btn-outline btn-sm" id="btnDownloadExcelTpl">Mẫu Excel</button>
+            </div>
+          </div>
+
+          <div class="action-box">
+            <h3>2. Thêm từ URL JSON (Raw GitHub)</h3>
+            <p class="hint">Dán đường dẫn file JSON công khai để nạp thêm nguồn từ repo khác.</p>
+            <div class="inline-form">
+              <input type="text" id="inputUrlTitle" class="control control-sm" placeholder="Tên nguồn (tùy chọn)">
+              <input type="url" id="inputUrl" class="control control-sm" placeholder="https://raw.githubusercontent.com/...">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnAddUrl">Thêm URL</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="source-list-wrap">
+          <h3 class="sub-head">Danh sách nguồn hiện có</h3>
+          <div id="sourceList" class="source-list"></div>
+        </div>
+
+        <div class="manifest-helper hidden" id="manifestHelper">
+          <div class="sub-panel-head">
+            <h3 class="sub-head" style="margin:0;">Đoạn cấu hình lưu vĩnh viễn lên GitHub (<code>data/manifest.json</code>)</h3>
+            <button type="button" class="btn btn-outline btn-sm" id="btnCopySnippet">Copy JSON</button>
+          </div>
+          <p class="hint">Upload file JSON vào thư mục <code>data/</code> trên GitHub rồi dán đoạn sau vào mảng <code>"sources"</code> trong <code>data/manifest.json</code>:</p>
+          <pre id="manifestSnippet" class="code-box"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="./src/xlsx.js"></script>
+  <script src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn thi ECG online</title>
+  <link rel="shortcut icon" href="../src/favicon.ico">
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; display: flex; min-height: 100vh; background: #f4f6fb; color: #162032; }
+    .left { width: 320px; padding: 16px; background: #fff; border-right: 1px solid #dce3ef; overflow-y: auto; }
+    .right { flex: 1; display: flex; flex-direction: column; padding: 16px; gap: 12px; }
+    .nav-back { display: inline-block; margin-bottom: 12px; text-decoration: none; color: #1d4ed8; font-weight: 600; font-size: 14px; }
+    .controls { display: flex; gap: 6px; margin: 8px 0 12px; }
+    input[type="number"] { flex: 1; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; }
+    button { padding: 8px 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px; }
+    #ok { background: #1d4ed8; color: #fff; }
+    .note { font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 12px; }
+    .warn { font-size: 12px; background: #fef3c7; color: #92400e; padding: 8px; border-radius: 6px; margin-bottom: 12px; }
+    .poll_xq div { margin: 6px 0; }
+    .poll_xq a { font-size: 13px; color: #0f766e; text-decoration: none; }
+    .poll_xq a:hover { text-decoration: underline; }
+    iframe { width: 100%; height: 70vh; border: 1px solid #dce3ef; border-radius: 8px; background: #fff; }
+    .pager { display: flex; gap: 10px; }
+    .pager button { flex: 1; color: #fff; }
+    #pre { background: #0f766e; }
+    #next { background: #1d4ed8; }
+    @media (max-width: 760px) {
+      body { flex-direction: column; }
+      .left { width: 100%; border-right: none; border-bottom: 1px solid #dce3ef; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="left">
+    <a class="nav-back" href="../index.html">← Về trang trắc nghiệm</a>
+    <h3 style="margin:0 0 6px;">CHỌN ID CÂU HỎI ECG</h3>
+    <div class="controls">
+      <input type="number" id="poll_id" value="1841" title="Dùng phím mũi tên trái/phải để chuyển câu">
+      <button id="ok" type="button">Xem</button>
+    </div>
+    <div class="note">
+      1577–1698: ECG bệnh lý<br>
+      1699–1822: ECG loạn nhịp<br>
+      1841–1911: ECG cơ bản
+    </div>
+    <div class="warn">
+      Lưu ý: nội dung nhúng từ <code>bsgdtphcm.vn</code>. Nếu trình duyệt chặn iframe trên HTTPS, bạn có thể nhấn link mở trực tiếp bên dưới.
+    </div>
+    <a id="openDirect" href="#" target="_blank" rel="noopener" style="display:inline-block;margin-bottom:12px;font-size:13px;color:#1d4ed8;font-weight:600;">Mở câu hiện tại ở tab mới ↗</a>
+    <h4 style="margin:8px 0;">Ôn luyện X-quang theo chủ đề</h4>
+    <div class="poll_xq">
+      <div><a href="https://bsgdtphcm.vn/api/xquang_view.php?chude=4040314040" target="_blank" rel="noopener">Bất thường trục khí quản có di lệch?</a></div>
+      <div><a href="https://bsgdtphcm.vn/api/xquang_view.php?chude=4040324040" target="_blank" rel="noopener">Bất thường khí quản bên phải</a></div>
+      <div><a href="https://bsgdtphcm.vn/api/xquang_view.php?chude=4040334040" target="_blank" rel="noopener">Bất thường khí quản bên trái?</a></div>
+      <div><a href="https://bsgdtphcm.vn/api/xquang_view.php?chude=4040344040" target="_blank" rel="noopener">Bất thường góc carina?</a></div>
+      <div><a href="https://bsgdtphcm.vn/api/xquang_view.php?chude=4040354040" target="_blank" rel="noopener">Tổn thương nhu mô phổi phải</a></div>
+      <div><a href="https://bsgdtphcm.vn/api/xquang_view.php?chude=4040364040" target="_blank" rel="noopener">Tổn thương nhu mô phổi trái</a></div>
+      <div><a href="https://bsgdtphcm.vn/api/xquang_view.php?chude=4040374040" target="_blank" rel="noopener">Bất thường bờ tim phải</a></div>
+      <div><a href="https://bsgdtphcm.vn/api/xquang_view.php?chude=4040384040" target="_blank" rel="noopener">Bất thường bờ tim trái</a></div>
+      <div><a href="https://bsgdtphcm.vn/api/xquang_view.php?chude=4040394040" target="_blank" rel="noopener">Bất thường bờ sườn hoành phải</a></div>
+      <div><a href="https://bsgdtphcm.vn/api/xquang_view.php?chude=404031304040" target="_blank" rel="noopener">Bất thường bờ sườn hoành trái</a></div>
+    </div>
+  </aside>
+  <main class="right">
+    <div id="poll"></div>
+    <div class="pager">
+      <button id="pre" type="button">← Xem trước</button>
+      <button id="next" type="button">Xem tiếp →</button>
+    </div>
+  </main>
+  <script src="./main.js"></script>
+</body>
+</html>

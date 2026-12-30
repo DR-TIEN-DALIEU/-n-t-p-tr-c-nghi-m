@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="../src/favicon.ico">
+  <title>Ôn tập X-quang</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f1f5f9; display: flex; min-height: 100vh; }
+    .controls { width: 300px; padding: 16px; border-right: 1px solid #334155; display: flex; flex-direction: column; gap: 10px; }
+    .controls a { color: #60a5fa; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .content { flex: 1; display: flex; align-items: center; justify-content: center; padding: 16px; overflow: auto; }
+    #image { max-width: 100%; max-height: 92vh; border-radius: 6px; }
+    input[type="range"], input[type="text"] { width: 100%; }
+    input[type="text"] { padding: 7px 10px; border-radius: 6px; border: 1px solid #475569; background: #1e293b; color: #fff; }
+    button { padding: 8px 12px; border: none; border-radius: 6px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #334155; }
+    .note { font-size: 12px; color: #94a3b8; line-height: 1.45; }
+    @media (max-width: 760px) {
+      body { flex-direction: column; }
+      .controls { width: 100%; border-right: none; border-bottom: 1px solid #334155; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="controls">
+    <a href="../index.html">← Về trang trắc nghiệm</a>
+    <h3 style="margin:4px 0;">ÔN TẬP X-QUANG</h3>
+    <label for="brightness">Độ sáng: <span id="bVal">100%</span></label>
+    <input type="range" id="brightness" min="50" max="200" value="100">
+    <label for="contrast">Tương phản: <span id="cVal">100%</span></label>
+    <input type="range" id="contrast" min="50" max="200" value="100">
+    <button type="button" class="secondary" id="reset">Đặt lại sáng / tương phản</button>
+    <label for="img">Link ảnh X-quang</label>
+    <input type="text" id="img" value="https://pnt.badt.vn/bnao/sites/default/documents/169/754/xr11.png">
+    <button type="button" id="load">Tải ảnh từ link</button>
+    <p class="note">
+      Trên GitHub Pages (HTTPS), tính năng tự động <code>fetch()</code> HTML từ <code>bsgdtphcm.vn</code> thường bị chặn bởi CORS. Bạn có thể mở trực tiếp <a href="https://bsgdtphcm.vn/xquang/viewopen.php" target="_blank" rel="noopener">bsgdtphcm.vn/xquang</a> rồi dán link ảnh vào ô trên để chỉnh độ sáng / tương phản.
+    </p>
+  </aside>
+  <main class="content">
+    <img id="image" alt="Ảnh X-quang">
+  </main>
+  <script src="./x-ray.js"></script>
+</body>
+</html>

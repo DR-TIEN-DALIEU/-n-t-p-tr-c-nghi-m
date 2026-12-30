@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "sources": [
+    {
+      "id": "benh-hoc-noi-khoa-2018",
+      "title": "Bệnh học Nội khoa 2018",
+      "description": "7 phân môn: Khớp - Nội tiết, Thận, Tiêu hoá, Tim mạch, Hô hấp, Thần kinh, Truyền nhiễm.",
+      "file": "data/benh-hoc-noi-khoa-2018.json",
+      "enabled": true,
+      "topicCount": 7,
+      "questionCount": 1052
+    },
+    {
+      "id": "sinh-ly-hoc-2018",
+      "title": "Sinh lý học 2018",
+      "description": "9 chuyên đề sinh lý học cơ bản từ phản xạ, máu, hô hấp, tuần hoàn đến nội tiết.",
+      "file": "data/sinh-ly-hoc-2018.json",
+      "enabled": true,
+      "topicCount": 9,
+      "questionCount": 729
+    }
+  ]
+}

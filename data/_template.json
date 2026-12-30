@@ -1,0 +1,22 @@
+{
+  "chu_de_1": {
+    "name": "Tên chủ đề 1",
+    "1": {
+      "Q": "Nội dung câu hỏi mẫu số 1?",
+      "1": "Lựa chọn A",
+      "2": "Lựa chọn B",
+      "3": "Lựa chọn C",
+      "4": "Lựa chọn D",
+      "A": "A",
+      "explain": "Giải thích đáp án (tùy chọn)."
+    },
+    "2": {
+      "Q": "Nội dung câu hỏi mẫu số 2?",
+      "1": "Lựa chọn A",
+      "2": "Lựa chọn B",
+      "3": "Lựa chọn C",
+      "4": "Lựa chọn D",
+      "A": "C"
+    }
+  }
+}
